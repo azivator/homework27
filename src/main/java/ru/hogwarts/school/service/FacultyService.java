@@ -49,4 +49,3 @@ public class FacultyService {
         return facultyRepository.findByColorIgnoreCase(color);
     }
 }
-//

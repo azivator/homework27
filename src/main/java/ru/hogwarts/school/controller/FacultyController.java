@@ -46,4 +46,3 @@ public class FacultyController {
         return facultyService.findByColor(color);
     }
 }
-//
