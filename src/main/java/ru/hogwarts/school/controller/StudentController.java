@@ -1,6 +1,7 @@
 package ru.hogwarts.school.controller;
 
 import org.springframework.web.bind.annotation.*;
+import ru.hogwarts.school.model.Faculty;
 import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.service.StudentService;
 
@@ -42,7 +43,22 @@ public class StudentController {
     }
 
     @GetMapping("/filter")
-    public Collection<Student> findByAge(@RequestParam int age) {
-        return studentService.findByAge(age);
+    public Collection<Student> filterStudents(@RequestParam(required = false) Integer age,
+                                              @RequestParam(required = false) Integer min,
+                                              @RequestParam(required = false) Integer max) {
+        if (min != null && max != null) {
+            return studentService.findByAgeBetween(min, max);
+        }
+
+        if (age != null) {
+            return studentService.findByAge(age);
+        }
+
+        return studentService.getAllStudents();
+    }
+
+    @GetMapping("/{id}/faculty")
+    public Faculty getFacultyByStudentId(@PathVariable Long id) {
+        return studentService.getFacultyByStudentId(id);
     }
 }

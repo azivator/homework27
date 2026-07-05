@@ -2,6 +2,7 @@ package ru.hogwarts.school.controller;
 
 import org.springframework.web.bind.annotation.*;
 import ru.hogwarts.school.model.Faculty;
+import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.service.FacultyService;
 
 import java.util.Collection;
@@ -42,7 +43,21 @@ public class FacultyController {
     }
 
     @GetMapping("/filter")
-    public Collection<Faculty> findByColor(@RequestParam String color) {
-        return facultyService.findByColor(color);
+    public Collection<Faculty> filterFaculties(@RequestParam(required = false) String color,
+                                               @RequestParam(required = false) String query) {
+        if (query != null) {
+            return facultyService.findByNameOrColor(query);
+        }
+
+        if (color != null) {
+            return facultyService.findByColor(color);
+        }
+
+        return facultyService.getAllFaculties();
+    }
+
+    @GetMapping("/{id}/students")
+    public Collection<Student> getStudentsByFacultyId(@PathVariable Long id) {
+        return facultyService.getStudentsByFacultyId(id);
     }
 }
