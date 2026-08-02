@@ -8,6 +8,7 @@ import ru.hogwarts.school.model.Avatar;
 import ru.hogwarts.school.service.AvatarService;
 
 import java.io.IOException;
+import org.springframework.data.domain.Page;
 
 @RestController
 @RequestMapping("/student")
@@ -46,5 +47,12 @@ public class AvatarController {
                 .contentType(MediaType.parseMediaType(avatar.getMediaType()))
                 .contentLength(fileSize)
                 .body(data);
+    }
+    @GetMapping("/avatars")
+    public Page<Avatar> getAvatars(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        return avatarService.getAvatars(page, size);
     }
 }
