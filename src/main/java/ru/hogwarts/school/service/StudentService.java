@@ -76,4 +76,16 @@ public class StudentService {
 
         return student.getFaculty();
     }
+
+    public int getStudentsCount() {
+        return studentRepository.getStudentsCount();
+    }
+
+    public Double getAverageAge() {
+        return studentRepository.getAverageAge();
+    }
+
+    public Collection<Student> getLastFiveStudents() {
+        return studentRepository.getLastFiveStudents();
+    }
 }

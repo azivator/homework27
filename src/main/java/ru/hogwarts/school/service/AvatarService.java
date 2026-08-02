@@ -13,6 +13,8 @@ import ru.hogwarts.school.repository.StudentRepository;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 
 @Service
 public class AvatarService {
@@ -108,5 +110,8 @@ public class AvatarService {
         }
 
         return fileName.substring(fileName.lastIndexOf(".") + 1);
+    }
+    public Page<Avatar> getAvatars(int page, int size) {
+        return avatarRepository.findAll(PageRequest.of(page, size));
     }
 }
