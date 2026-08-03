@@ -14,7 +14,7 @@ public class Student {
     private Long id;
 
     private String name;
-    private int age;
+    private Integer age = 20;
 
     @ManyToOne
     @JoinColumn(name = "faculty_id")
@@ -29,9 +29,9 @@ public class Student {
         this.age = age;
     }
 
-    public Student(String name, int age) {
+    public Student(String name, Integer age) {
         this.name = name;
-        this.age = age;
+        this.age = age == null ? 20 : age;
     }
 
     public Student(Long id, String name, int age, Faculty faculty) {
@@ -41,9 +41,9 @@ public class Student {
         this.faculty = faculty;
     }
 
-    public Student(String name, int age, Faculty faculty) {
+    public Student(String name, Integer age, Faculty faculty) {
         this.name = name;
-        this.age = age;
+        this.age = age == null ? 20 : age;
         this.faculty = faculty;
     }
 
