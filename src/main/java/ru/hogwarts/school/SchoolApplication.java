@@ -10,5 +10,3 @@ public class SchoolApplication {
 		SpringApplication.run(SchoolApplication.class, args);
 	}
 }
-
-///проверка commit and push, после первого запуливаний не могу найти изменения в своём репозитории на гит хабе
