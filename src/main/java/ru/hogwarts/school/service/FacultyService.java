@@ -161,4 +161,13 @@ public class FacultyService {
 
         return students;
     }
+    public String getLongestFacultyName() {
+        logger.info("Was invoked method for get longest faculty name");
+
+        return facultyRepository.findAll().stream()
+                .map(Faculty::getName)
+                .filter(name -> name != null)
+                .max((name1, name2) -> Integer.compare(name1.length(), name2.length()))
+                .orElse("");
+    }
 }
