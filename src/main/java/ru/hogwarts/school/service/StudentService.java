@@ -202,4 +202,7 @@ public class StudentService {
                 .average()
                 .orElse(0);
     }
+    public synchronized void printStudentName(Student student) {
+        System.out.println(student.getName());
+    }
 }
