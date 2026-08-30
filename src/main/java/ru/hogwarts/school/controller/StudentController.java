@@ -86,4 +86,54 @@ public class StudentController {
     public double getAverageStudentAgeByStream() {
         return studentService.getAverageStudentAgeByStream();
     }
+    @GetMapping("/print-parallel")
+    public void printStudentsParallel() {
+        List<Student> students = studentService.getAllStudents()
+                .stream()
+                .limit(6)
+                .toList();
+
+        if (students.size() < 6) {
+            System.out.println("Для выполнения метода необходимо минимум 6 студентов");
+            return;
+        }
+
+        System.out.println(students.get(0).getName());
+        System.out.println(students.get(1).getName());
+
+        new Thread(() -> {
+            System.out.println(students.get(2).getName());
+            System.out.println(students.get(3).getName());
+        }).start();
+
+        new Thread(() -> {
+            System.out.println(students.get(4).getName());
+            System.out.println(students.get(5).getName());
+        }).start();
+    }
+    @GetMapping("/print-synchronized")
+    public void printStudentsSynchronized() {
+        List<Student> students = studentService.getAllStudents()
+                .stream()
+                .limit(6)
+                .toList();
+
+        if (students.size() < 6) {
+            System.out.println("Для выполнения метода необходимо минимум 6 студентов");
+            return;
+        }
+
+        studentService.printStudentName(students.get(0));
+        studentService.printStudentName(students.get(1));
+
+        new Thread(() -> {
+            studentService.printStudentName(students.get(2));
+            studentService.printStudentName(students.get(3));
+        }).start();
+
+        new Thread(() -> {
+            studentService.printStudentName(students.get(4));
+            studentService.printStudentName(students.get(5));
+        }).start();
+    }
 }
